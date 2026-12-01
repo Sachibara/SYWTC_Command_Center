@@ -1,0 +1,40 @@
+{
+  "name": "SOPSection",
+  "type": "object",
+  "properties": {
+    "document": {
+      "type": "string"
+    },
+    "section": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approved": {
+      "type": "boolean"
+    }
+  },
+  "required": ["document", "section", "content", "version", "questions", "approved"],
+  "rls": {
+    "create": false,
+    "read": false,
+    "update": false,
+    "delete": false
+  }
+}

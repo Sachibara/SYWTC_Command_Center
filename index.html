@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffcd02" />
+    <title>SYWTC Command Center</title>
+    <link rel="stylesheet" href="/src/dashboard.css" />
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <img src="/brand/sywtc-logo.webp" width="621" height="255" alt="Speak Your Way To Cash" />
+        <small>Command Center</small>
+      </div>
+      <p class="eyebrow workspace">Workspace</p>
+      <nav aria-label="Workspace">
+        <a href="#overview"><span aria-hidden="true">▦</span>Overview</a>
+        <a href="#company"><span aria-hidden="true">◫</span>Company Sections</a>
+        <a href="#revenue"><span aria-hidden="true">↗</span>Revenue</a>
+        <a href="#lab"><span aria-hidden="true">◇</span>Payment Test Lab</a>
+        <a href="#payments"><span aria-hidden="true">▤</span>Payment Cases</a>
+        <a href="#library"><span aria-hidden="true">▤</span>SOP Library</a>
+        <a href="#launches"><span aria-hidden="true">↗</span>Launches</a>
+        <a href="#activity"><span aria-hidden="true">◷</span>Activity Log</a>
+        <a href="#connections"><span aria-hidden="true">◎</span>Connections</a>
+      </nav>
+      <footer>
+        <b><i></i> Internal operations workspace</b>
+        <p>Controlled access. All production actions require separate approval.</p>
+      </footer>
+    </aside>
+    <div class="shell">
+      <header>
+        <div>
+          <small>SYWTC / OPERATIONS</small
+          ><b
+            >Command Center <span>/ <em id="viewName">Overview</em></span></b
+          >
+        </div>
+        <div class="profile"><label>PRIVATE WORKSPACE</label><strong>SY</strong></div>
+      </header>
+      <main>
+        <section class="hero" id="overview">
+          <div class="hero-copy">
+            <strong>THE OPERATIONS HUB</strong>
+            <h1>Your business.<br />One command center<i>.</i></h1>
+            <p>
+              One place to review company operations, payment monitoring, team activity, and
+              approved platform connections.
+            </p>
+          </div>
+        </section>
+        <div class="notice" id="modeNotice">
+          ◆　 <b>TRIAL / TEST MODE — NO PRODUCTION CHANGES.</b> Integrations may be unavailable
+          until approved credentials are configured. Payment events below are synthetic tests only.
+        </div>
+        <div class="card toolbar">
+          <button onclick="refresh()">↻　Refresh dashboard</button
+          ><button class="secondary" id="asanaButton" onclick="syncAsana()">↻　Refresh Asana</button
+          ><span class="muted" id="timestamp"></span>
+          <p role="alert" id="error"></p>
+        </div>
+        <div id="sampleControls" class="card toolbar" hidden>
+          <button id="sampleReset" class="secondary">Reset sample data</button>
+          <button id="sampleOutage" class="secondary">Simulate source outage</button>
+          <button id="sampleRestore">Restore sample source</button>
+        </div>
+        <section id="company">
+          <small class="eyebrow">01 / Operations</small>
+          <h2>Company sections</h2>
+          <div class="caption">
+            Revenue, members, coaching, events, support, and projects.<b>BUSINESS OVERVIEW</b>
+          </div>
+          <div class="grid" id="sections"></div>
+        </section>
+        <section id="recordPanel" hidden>
+          <small class="eyebrow">Operations records · sample data</small>
+          <h2>Workspace records</h2>
+          <div class="card">
+            <label for="recordGroup">Company section</label>
+            <select id="recordGroup">
+              <option value="members">Members</option>
+              <option value="coaching">Coaching</option>
+              <option value="events">Events</option>
+              <option value="support">Support</option>
+              <option value="projects">Projects</option>
+            </select>
+            <label for="recordSearch">Search records</label
+            ><input id="recordSearch" placeholder="Search name, owner or status" />
+            <div id="recordList" aria-live="polite"></div>
+          </div>
+        </section>
+        <section id="revenue">
+          <small class="eyebrow">02 / Financial visibility</small>
+          <h2>Revenue &amp; payment monitoring</h2>
+          <div class="caption">
+            Sample figures are fictional. Connected figures require approved data sources.<b
+              >REVENUE SIGNALS</b
+            >
+          </div>
+          <details class="knowledge-panel">
+            <summary>Financial definitions — provisional USD assumptions</summary>
+            <div id="financialDefinitions" role="status">Loading definitions…</div>
+          </details>
+          <div class="grid" id="metrics"></div>
+        </section>
+        <section class="tools">
+          <small class="eyebrow">03 / Productivity tools</small>
+          <h2>Approved workflow tools</h2>
+          <div class="card" id="lab">
+            <small class="eyebrow">Synthetic events only</small>
+            <h2>Simulate payment event</h2>
+            <p class="muted">Internal test only. Never sends customer messages.</p>
+            <div class="form-grid">
+              <div><label for="eid">Event ID</label><input id="eid" value="demo-fail-001" /></div>
+              <div>
+                <label for="invoice">Invoice ID</label><input id="invoice" value="INV-DEMO-99" />
+              </div>
+              <div>
+                <label for="customer">Customer ID</label
+                ><input id="customer" value="TEST-CUSTOMER" />
+              </div>
+              <div>
+                <label for="amount">Amount (cents)</label
+                ><input id="amount" type="number" min="0" step="1" value="9900" />
+              </div>
+            </div>
+            <label for="currency">Currency</label
+            ><select id="currency">
+              <option>USD</option>
+              <option>PHP</option>
+              <option>GBP</option>
+              <option>EUR</option>
+              <option>SAR</option>
+              <option>AED</option>
+              <option value="UNSPECIFIED">Unspecified (older demo invoices)</option>
+            </select>
+            <label for="etype">Payment event type</label>
+            <select id="etype">
+              <option value="payment.failed">Payment failed</option>
+              <option value="payment.succeeded">Payment succeeded / recovery</option>
+              <option value="payment.disputed">Dispute</option>
+            </select>
+            <div class="form-actions">
+              <button class="dark-button" id="eventButton" onclick="eventSend()">
+                Send test event　→</button
+              ><small class="muted">DEMO / TEST IDs only</small>
+            </div>
+            <pre id="eventReply" aria-live="polite">No test event submitted.</pre>
+          </div>
+        </section>
+        <section id="payments">
+          <small class="eyebrow">04 / Payment operations</small>
+          <h2>Payment cases</h2>
+          <div class="caption">
+            Demo case records when test storage is enabled.<b>CASE TRACKING</b>
+          </div>
+          <div class="card" id="cases"></div>
+        </section>
+        <section class="card" id="library">
+          <div class="sop-bar"><h2>SOP Library</h2>
+          <label id="libraryModeLabel" hidden
+            >Library
+            <select id="libraryMode">
+              <option value="sample">Sample workspace</option>
+              <option value="private">Private team library</option>
+            </select></label
+          >
+          <button class="secondary" onclick="loadKnowledge()">Refresh sources</button></div>
+          <p id="knowledgeStatus" role="status"></p>
+          <div class="sop-filters">
+            <label>Find a source<input type="search" id="sourceSearch" placeholder="Search document or section"></label>
+            <label>Status<select id="sourceFilter"><option value="all">All sources</option><option value="approved">Approved</option><option value="draft">Draft</option></select></label>
+          </div>
+          <p id="sourceEmpty" hidden role="status"></p>
+          <div id="knowledgeList"></div>
+          <details id="knowledgeAdmin" hidden><summary>Manage sources</summary><div class="sop-editor">
+            <div id="bulkImport" hidden>
+              <label
+                >Import private draft sources <input type="file" id="catalogFile" accept=".json"
+              /></label>
+            </div>
+            <h3 id="sourceFormTitle">Add a source section</h3>
+            <label for="sopDocument">Document title</label
+            ><input id="sopDocument" maxlength="200" />
+            <label for="sopSection">Section or page</label><input id="sopSection" maxlength="200" />
+            <label for="sopVersion">Version or effective date</label
+            ><input id="sopVersion" maxlength="80" />
+            <label for="sopFile">Load a text or Markdown file (optional)</label
+            ><input id="sopFile" type="file" accept=".txt,.md,text/plain,text/markdown" />
+            <label for="sopContent">Source text</label
+            ><textarea id="sopContent" rows="8" maxlength="20000"></textarea>
+            <label for="sopQuestions">Questions this section answers (one per line)</label
+            ><textarea id="sopQuestions" rows="3" maxlength="4000"></textarea>
+            <label class="approval"
+              ><input id="sopApproved" type="checkbox" /> I confirm this section is approved for
+              team answers.</label
+            >
+            <button id="saveSopButton" onclick="saveKnowledge()">Save section</button>
+            <button id="cancelSourceEdit" class="secondary" onclick="resetSourceForm()" hidden>
+              Cancel editing
+            </button>
+          </div>
+          </details>
+          <details id="gapPanel" hidden>
+            <summary>Questions logged as not found</summary>
+            <div id="gapList"></div>
+          </details>
+        </section>
+        <section id="launches">
+          <h2>Launch tracker</h2>
+          <p>Plan your launch and track registrations, attendance, sales and costs in USD.</p>
+          <div class="card launch-calendar">
+            <h3>Launch calendar</h3>
+            <div id="calendarControls">
+              <button type="button" id="calendarPrev" aria-label="Previous month">‹</button>
+              <strong id="calendarMonth" aria-live="polite"></strong>
+              <button type="button" id="calendarNext" aria-label="Next month">›</button>
+              <button type="button" id="calendarToday">Today</button>
+            </div>
+            <p id="calendarStatus" role="status"></p>
+            <div id="calendarGrid" class="calendar-grid" aria-label="Launch calendar month"></div>
+            <div id="launchRows"></div>
+            <form id="launchForm" hidden>
+              <h3>Launch details</h3>
+              <div class="form-grid" id="launchFields"></div>
+              <button>Save launch</button>
+              <button type="button" id="launchNew" class="secondary">Start a new launch</button>
+            </form>
+            <p id="launchStatus" role="status"></p>
+            <details>
+              <summary>Provisional formulas</summary>
+              <p>
+                Gross sales = units × price. Net sales = gross sales − refunds. Profit = net sales −
+                costs. Registration = registrations ÷ leads. Attendance = attendees ÷ registrations.
+                Conversion = buyers ÷ attendees. ROI = profit ÷ costs. Goal reached = net sales ÷
+                sales goal. Percentages use ×100. A zero denominator displays “Unavailable”.
+              </p>
+            </details>
+          </div>
+        </section>
+        <section id="activity">
+          <small class="eyebrow">05 / Team activity</small>
+          <h2>Team notifications &amp; audit log</h2>
+          <div class="caption">
+            Review recorded events and testing notifications.<b>ACTIVITY LOG</b>
+          </div>
+          <div class="card" id="notes"></div>
+          <div id="alertActions" hidden class="card">
+            <label for="retryEventId">Event ID to retry</label
+            ><input id="retryEventId" placeholder="demo-fail-001" />
+            <p class="muted">
+              For pending or unconfirmed Zapier receipts, check Zap History first. Retrying may
+              deliver the same event again. Your Zap must deduplicate by event ID.
+            </p>
+            <button onclick="retryAlert()">Retry test alert</button>
+            <p id="retryStatus" role="status"></p>
+          </div>
+        </section>
+        <section id="connections">
+          <small class="eyebrow">06 / Integrations</small>
+          <h2>Source connections &amp; freshness</h2>
+          <div class="caption">
+            Connection status is supplied by the backend. Sample sources are explicitly labelled.<b
+              >PLATFORM HEALTH</b
+            >
+          </div>
+          <div class="card" id="sources"></div>
+        </section>
+        <div class="page-footer">
+          <span>© Speak Your Way To Cash® · Internal Command Center</span
+          ><span>Private workspace · Authorized team use only</span>
+        </div>
+      </main>
+    </div>
+    <button id="chatToggle" aria-expanded="false" aria-controls="chatDock">Ask SOP</button>
+    <section id="chatDock" hidden role="dialog" aria-label="SOP Answers Bot">
+      <header>
+        <b>SOP Answers Bot</b><button id="chatClose" aria-label="Close chat">×</button>
+      </header>
+      <div id="chatBody">
+        <div class="chat-reading">
+          <div id="reply" class="answer" aria-live="polite">Ask a question to find instructions and their source.</div>
+        <details>
+          <summary>Try an example question</summary>
+          <button
+            class="secondary"
+            data-question="What should I do after a failed payment?"
+          >
+            Failed payment procedure
+          </button>
+          <button
+            class="secondary"
+            data-question="How should we handle a disputed payment?"
+          >
+            Dispute procedure
+          </button>
+          <button
+            class="secondary"
+            data-question="What is the company refund approval limit?"
+          >
+            Question outside the sources
+          </button>
+        </details>
+        </div>
+        <div class="chat-composer"><label for="question">Your question</label
+        ><input
+          id="question"
+          maxlength="1000"
+          placeholder="What do we do after a failed payment?"
+        />
+        <button id="askButton" onclick="ask()">Ask SOP　→</button>
+        </div>
+      </div>
+    </section>
+    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/clock-boot.js"></script>
+  </body>
+</html>

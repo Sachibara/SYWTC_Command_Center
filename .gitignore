@@ -1,0 +1,10 @@
+trial-demo.sqlite*
+node_modules/
+dist/
+base44/.app.jsonc
+
+*.zip
+__pycache__/
+*.pyc
+*.sqlite*
+.env*

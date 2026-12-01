@@ -1,0 +1,26 @@
+{
+  "name": "SOPGap",
+  "type": "object",
+  "properties": {
+    "question": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "logged_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "question",
+    "status",
+    "logged_at"
+  ],
+  "rls": {
+    "create": false,
+    "read": false,
+    "update": false,
+    "delete": false
+  }
+}

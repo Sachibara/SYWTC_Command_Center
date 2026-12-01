@@ -1,0 +1,11 @@
+{
+  "name": "SYWTC-Command-Center",
+  "description": "Phase 1 original UI with the five supported integration types",
+  "visibility": "private",
+  "site": {
+    "installCommand": "npm install",
+    "buildCommand": "npm run build",
+    "serveCommand": "npm run dev",
+    "outputDirectory": "./dist"
+  }
+}
