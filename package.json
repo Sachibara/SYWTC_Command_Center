@@ -12,10 +12,10 @@
     "demo:presentation": "node demo/server.mjs --presentation"
   },
   "dependencies": {
-    "@base44/sdk": "^0.8.61"
+    "@base44/sdk": "^0.8.64"
   },
   "devDependencies": {
-    "@base44/vite-plugin": "^1.0.52",
+    "@base44/vite-plugin": "^1.0.56",
     "jsdom": "^30.1.3",
     "vite": "^7.0.0"
   }
